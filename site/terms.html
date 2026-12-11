@@ -157,5 +157,9 @@ exclusive jurisdiction.</p>
   </div>
   <span class="wordmark" aria-hidden="true">dabberz</span>
 </div></footer>
+<!-- Annotation mode. Adding ?edit to any page loads a small tool for
+     leaving notes on the copy. A visitor without it fetches nothing extra
+     and sees nothing; the tool never changes the page or sends anything. -->
+<script>if(new URLSearchParams(location.search).has('edit')){var s=document.createElement('script');s.src='/edit.js';s.defer=true;document.head.appendChild(s);}</script>
 </body>
 </html>

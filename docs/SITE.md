@@ -13,6 +13,38 @@ Set in the same Broadsheet system as the control plane — the tokens in
 `style.css` are copied from `internal/web/static/style.css` so the site and the
 product look like the same thing. If the product's palette moves, move these.
 
+## Editing the copy
+
+Add `?edit` to any page on the live site and a small tool appears. Tap any
+piece of copy, say what you want changed, and it collects the notes into a
+brief you can hand to an agent:
+
+```
+dabberz site — edit brief
+Page: /index.html
+
+1. In "What we will charge for, and what we won't" — P
+   Current: No number here yet, deliberately. We would rather leave a blank…
+   Change:  cut the last sentence
+```
+
+It changes nothing by itself. There is no token, nothing is written to the
+server, and the page is never modified — the round trip through an agent is
+deliberate, because this copy was shaped by research and a direct editor
+invites undoing a tested line from a phone without noticing.
+
+Notes survive a reload (localStorage, per page), so an interruption doesn't
+lose them. Clearing them is a button.
+
+`edit.js` and `edit.css` are fetched only when `?edit` is present: an ordinary
+visitor downloads neither and sees nothing. The loader is four lines before
+`</body>` on each page.
+
+Blocks are found by scanning the document for text elements rather than by
+looking inside a named wrapper. The page is a sequence of `<section>`s with no
+`<main>`, and keying off the markup's shape would mean the tool silently finds
+nothing the next time the site is rebuilt.
+
 ## Deploying
 
 Cloudflare Pages, connected to this repository:

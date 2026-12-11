@@ -1,0 +1,86 @@
+/* Annotation mode. Loaded by edit.js only, so a visitor never fetches it.
+   Deliberately not in the site's visual language: this is a tool sitting on
+   top of the page, and it should read as one. */
+
+.dbz-editing .dbz-target { cursor: pointer; outline-offset: 2px; }
+.dbz-editing .dbz-target:hover,
+.dbz-editing .dbz-target:focus-visible {
+  outline: 2px dashed #3aa0ff;
+  background: rgba(58, 160, 255, 0.10);
+}
+.dbz-editing .dbz-sel {
+  outline: 2px solid #3aa0ff !important;
+  background: rgba(58, 160, 255, 0.18) !important;
+}
+
+#dbz-edit {
+  position: fixed; z-index: 2147483000;
+  right: 0; bottom: 0; left: 0;
+  max-height: 62vh; display: flex; flex-direction: column;
+  font: 400 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e8edf2; background: #10151b;
+  border-top: 1px solid #2a3340;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.45);
+}
+@media (min-width: 880px) {
+  #dbz-edit {
+    left: auto; bottom: 16px; right: 16px;
+    width: 420px; max-height: 76vh;
+    border: 1px solid #2a3340; border-radius: 10px;
+  }
+}
+
+.dbz-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; border-bottom: 1px solid #2a3340; flex: none;
+}
+.dbz-title { font-weight: 600; letter-spacing: 0.01em; }
+.dbz-count {
+  min-width: 22px; text-align: center; padding: 1px 6px; border-radius: 999px;
+  background: #22303d; color: #9fd0ff; font-variant-numeric: tabular-nums;
+  font-size: 12px; font-weight: 600;
+}
+.dbz-bar .dbz-btn:first-of-type { margin-left: auto; }
+
+.dbz-btn {
+  font: inherit; font-size: 13px; padding: 6px 11px; border-radius: 7px;
+  background: #1b232c; color: #cfd9e4; border: 1px solid #33404f;
+  cursor: pointer; white-space: nowrap;
+}
+.dbz-btn:hover { background: #222c37; color: #fff; }
+.dbz-btn--go { background: #1d5fa8; border-color: #2873c7; color: #fff; }
+.dbz-btn--go:hover { background: #2370c4; }
+
+.dbz-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; flex: 1 1 auto; }
+#dbz-edit[data-empty="yes"] .dbz-list { padding: 0; }
+.dbz-note {
+  position: relative; padding: 9px 76px 10px 10px;
+  border-radius: 8px; margin-bottom: 4px; background: #161d25;
+}
+.dbz-note-where { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #7f8da0; }
+.dbz-note-was { color: #93a2b4; font-style: italic; margin: 3px 0; }
+.dbz-note-want { color: #eaf2fa; }
+.dbz-note-del {
+  position: absolute; top: 8px; right: 8px;
+  font: inherit; font-size: 12px; padding: 3px 8px; border-radius: 6px;
+  background: transparent; color: #8ea0b4; border: 1px solid #33404f; cursor: pointer;
+}
+.dbz-note-del:hover { color: #ffb4b4; border-color: #6d3a3a; }
+
+.dbz-composer { padding: 10px 12px 12px; border-top: 1px solid #2a3340; flex: none; }
+.dbz-c-where { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #7f8da0; }
+.dbz-c-text {
+  color: #9fb0c4; font-style: italic; margin: 4px 0 8px;
+  max-height: 4.4em; overflow: hidden;
+}
+.dbz-composer textarea {
+  width: 100%; box-sizing: border-box; font: inherit; resize: vertical;
+  padding: 8px 10px; border-radius: 7px;
+  background: #0c1117; color: #e8edf2; border: 1px solid #33404f;
+}
+.dbz-composer textarea:focus-visible { outline: 2px solid #3aa0ff; outline-offset: 1px; }
+.dbz-c-row { display: flex; gap: 8px; margin-top: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  #dbz-edit, #dbz-edit * { transition: none !important; animation: none !important; }
+}
