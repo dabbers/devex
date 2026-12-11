@@ -80,7 +80,6 @@
   --on-night:    #f4e9ea;
   --on-night-2:  rgba(244, 233, 234, 0.76);   /* secondary text on dark */
   --on-night-3:  rgba(244, 233, 234, 0.40);   /* display only, never body */
-  --on-night-dim: rgba(244, 233, 234, 0.58);  /* the stepped-back headline */
   --rule-night:  rgba(244, 233, 234, 0.16);
   --field-night: rgba(244, 233, 234, 0.07);
 
@@ -312,7 +311,6 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
 
 .hero h1 { max-width: 15ch; margin-bottom: var(--s6); }
 .hero-line { display: block; }
-.hero-line--dim { color: var(--on-night-dim); }
 
 .hero .lead { max-width: 38rem; margin-bottom: var(--s7); }
 
