@@ -307,6 +307,16 @@ func (i *Installer) provision(ctx context.Context, app App, installation *domain
 			"installation", installation.ID, "database", db.Name)
 	}
 
+	// Every installation on a deployment shares one bucket and one credential,
+	// so the prefix is what keeps their objects apart. Without it they all
+	// write to the root of the same namespace and one app's key collides with
+	// another's -- which is a tenancy bug, not an untidiness.
+	//
+	// Convention rather than a boundary: the credential is shared, so an app
+	// that chose to read outside its prefix could. Scoped credentials are what
+	// makes it a boundary, and the platform does not mint them yet.
+	provided.Storage.Prefix = installation.ID + "/"
+
 	env, missing := Environment(app.Spec, provided)
 	if len(missing) > 0 {
 		return Refuse(app.Spec, missing)

@@ -134,14 +134,15 @@ buyers. Buy that when somebody is asking to pay for it.
 
 ## Dependency, and a pattern worth noticing
 
-Magic links need mail. Scoping the eject kit found that **mail and storage are
-declared in manifests, refused at install time when absent, and then never
-delivered to the app** — `install.Data.For()` returns `DATABASE_URL` and
-nothing else.
+Magic links need mail. An earlier version of this section said mail and
+storage were declared, checked and then never delivered to an app. **That was
+wrong** — delivery is wired end to end, through `install.Environment` into the
+repo's vault and out again in `workspace.workspaceEnvironment`. See the
+correction in `EVENTS.md`.
 
-That is now the second workstream blocked on the same gap. Wiring the mail
-block is no longer a loose end; it is a prerequisite for both the identity
-rework and an honest eject.
+What is missing is configuration: `dbz-alpha.yaml` has no SMTP endpoint, so
+Forms is refused at install there and magic links would have nothing to send
+through. That is an account and a credential, not work in this repository.
 
 ## Where identity configuration lives, and why not in app settings
 

@@ -20,20 +20,28 @@ So the first app needs no new platform capability at all. What it needs is:
 1. **Forms installed on dbz-alpha.** Blocked today: the manifest declares
    `mail: true` and `storage: true`, `dbz-alpha.yaml` has both empty, and an
    app that declares a block the deployment lacks is refused at install.
-2. **The blocks actually delivered.** `install.Data.For()` returns
-   `DATABASE_URL` and nothing else, so even once configured, an app is never
-   handed mail or storage. This is the same gap the eject scoping found.
-3. **The form's `action` pointed at the installation**, and a decision about
+2. **The form's `action` pointed at the installation**, and a decision about
    the response: a plain cross-origin form POST works without CORS but
    navigates the browser to whatever the app returns, so either the app
    redirects back or the page submits with `fetch` and the app allows the
    origin.
 
-That is a day's work and it is all prerequisite, not new design.
+**Correction.** An earlier version of this document, and of `EJECT.md` and
+`IDENTITY.md`, said mail and storage were declared, checked and then never
+delivered to the app. That was wrong. Delivery is wired end to end:
+`cmd/dabberzd.providedBlocks` reads the config into `install.Provided`,
+`install.Environment` turns it into `SMTP_URL` and `STORAGE_*` for an app that
+declared them, `provision` seals those into the repo's vault, and
+`workspace.workspaceEnvironment` reads the vault and lays the per-workspace
+overrides over it. `install.Data.For` returning only `DATABASE_URL` is correct
+and deliberate: the database is the one value that differs per workspace,
+because a change gets its own copy.
 
-**Mail and storage delivery now blocks four things:** the signup app, an
-honest eject, magic-link identity, and Forms installing anywhere at all. It
-has stopped being a loose end.
+What is actually missing is configuration, not code. `dbz-alpha.yaml` has
+`mail_url: ""` and an empty storage block, so `Provided` is empty on that host
+and Forms is refused at install with the missing names. That needs an SMTP
+endpoint and an S3-compatible bucket, both of which are accounts and
+credentials rather than work in this repository.
 
 ## What an events block is actually for
 

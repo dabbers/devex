@@ -135,9 +135,10 @@ Phases 0–3 are roughly a week of focused work, and are the part that matters.
 
 ## Decisions needed before starting
 
-1. **Wire mail and storage first, or eject without them?** Ejecting a Forms
-   that never had working mail is honest but unimpressive. Wiring them is a
-   day or so and makes the eject real.
+1. **Configure mail and storage first, or eject without them?** Ejecting a
+   Forms that never had working mail is honest but unimpressive. Delivery is
+   already wired (see the correction in `EVENTS.md`); what is missing is an
+   SMTP endpoint and a bucket in `dbz-alpha.yaml`.
 2. **Where does the shim live?** Own repository is better for the story; this
    one is less work.
 3. **What does the kit do about the agent?** An ejected app has no change
